@@ -1,0 +1,125 @@
+---
+title: Rachael Uhlmann's Resume
+author: Rachael Uhlmann
+date: "`r Sys.Date()`"
+output:
+  pagedown::html_resume:
+    css: ['css/custom_resume.css', 'css/styles.css', 'resume']
+    # set it to true for a self-contained HTML page but it'll take longer to render
+    self_contained: true
+---
+
+```{r, include=FALSE}
+knitr::opts_chunk$set(
+  results='asis', 
+  echo = FALSE
+)
+library(tidyverse)
+library(glue)
+
+# Set this to true to have links turned into footnotes at the end of the document
+PDF_EXPORT <- FALSE
+
+# Holds all the links that were inserted for placement at the end
+links <- c()
+
+source('parsing_functions.R')
+
+
+# First let's get the data, filtering to only the items tagged as
+# Resume items
+position_data <- read_csv('positions.csv') %>% 
+  filter(in_resume) %>% 
+  mutate(
+    # Build some custom sections by collapsing others
+  section = case_when(
+  section %in% c('industry_positions', 'teaching_positions', 'certifications', 'data_projects') ~ 'positions',
+  TRUE ~ section
+    )
+  ) 
+
+```
+
+
+Aside
+================================================================================
+
+
+![logo](beta_dist.png){width=100%}
+
+Contact {#contact}
+--------------------------------------------------------------------------------
+
+
+- <i class="fa fa-envelope"></i> uhlmannrachael@gmail.com
+- <i class="fa fa-link"></i> github.com/rachaelu13
+- <i class="fa fa-phone"></i> (970) 217-8687
+
+
+
+Language Skills {#skills}
+--------------------------------------------------------------------------------
+
+
+```{r}
+skills <- tribble(
+  ~skill,               ~level,
+  "R",                  3,
+  "Data Analysis",      4,
+  "Program Evaluation", 4,
+  "Project Management", 5,
+  "Google Analytics",   3.5,
+  "Microsoft Office",   5
+)
+build_skill_bars(skills)
+```
+
+
+More info {#more-info}
+--------------------------------------------------------------------------------
+
+Disclaimer {#disclaimer}
+--------------------------------------------------------------------------------
+
+Made w/ [**pagedown**](https://github.com/rstudio/pagedown). 
+
+Source code: [github.com/rachaelu13](https://github.com/rachaelu13)
+
+Last updated on `r Sys.Date()`.
+
+
+
+Main
+================================================================================
+
+Rachael Uhlmann {#title}
+--------------------------------------------------------------------------------
+
+```{r}
+intro_text <- "Experienced educator and operations manager with a PMP certification 
+and data analytics expertise. Currently pursuing a Master's in Program 
+Evaluation and Data Analysis at Arizona State University, with hands-on 
+experience analyzing student performance data, managing complex operations, 
+and driving data-informed decisions across multiple professional contexts.
+
+Currently searching for a data science position that allows me to build tools using visualization and machine learning to help people explore and understand their data."
+
+cat(sanitize_links(intro_text))
+```
+
+Education {data-icon=graduation-cap data-concise=true}
+--------------------------------------------------------------------------------
+
+```{r}
+position_data %>% print_section('education')
+```
+
+
+Selected Positions {data-icon=suitcase}
+--------------------------------------------------------------------------------
+
+```{r}
+position_data %>% print_section('positions')
+```
+
+

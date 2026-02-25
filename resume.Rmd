@@ -1,6 +1,6 @@
 ---
-title: Nick Strayer's Resume"
-author: Nick Strayer
+title: Rachael Uhlmann's Resume
+author: Rachael Uhlmann
 date: "`r Sys.Date()`"
 output:
   pagedown::html_resume:
@@ -8,7 +8,6 @@ output:
     # set it to true for a self-contained HTML page but it'll take longer to render
     self_contained: true
 ---
-
 
 ```{r, include=FALSE}
 knitr::opts_chunk$set(
@@ -33,10 +32,9 @@ position_data <- read_csv('positions.csv') %>%
   filter(in_resume) %>% 
   mutate(
     # Build some custom sections by collapsing others
-    section = case_when(
-      section %in% c('research_positions', 'industry_positions') ~ 'positions', 
-      section %in% c('data_science_writings', 'by_me_press') ~ 'writings',
-      TRUE ~ section
+  section = case_when(
+  section %in% c('industry_positions', 'teaching_positions', 'certifications', 'data_projects') ~ 'positions',
+  TRUE ~ section
     )
   ) 
 
@@ -53,12 +51,9 @@ Contact {#contact}
 --------------------------------------------------------------------------------
 
 
-
-- <i class="fa fa-envelope"></i> nick.strayer@gmail.com
-- <i class="fa fa-twitter"></i> NicholasStrayer
-- <i class="fa fa-github"></i> github.com/nstrayer
-- <i class="fa fa-link"></i> [nickstrayer.me](http://nickstrayer.me/)
-- <i class="fa fa-phone"></i> (734) 645-0110
+- <i class="fa fa-envelope"></i> uhlmannrachael@gmail.com
+- <i class="fa fa-link"></i> github.com/rachaelu13
+- <i class="fa fa-phone"></i> (970) 217-8687
 
 
 
@@ -69,65 +64,48 @@ Language Skills {#skills}
 ```{r}
 skills <- tribble(
   ~skill,               ~level,
-  "R",                  5,
-  "Javascript (d3.js)", 4.5,
-  "Python",             4,
-  "Bash",               3.5,
-  "SQL",                3,
-  "C++",                3,
-  "AWK",                3
+  "R",                  3,
+  "Data Analysis",      4,
+  "Program Evaluation", 4,
+  "Project Management", 5,
+  "Google Analytics",   3.5,
+  "Microsoft Office",   5
 )
 build_skill_bars(skills)
 ```
 
 
-
-Open Source Contributions {#open-source}
---------------------------------------------------------------------------------
-
-All projects available at `github.com/nstrayer/<name>`
-
-
-- `shinysense`: R package to use sensor data in Shiny apps
-- `tuftesque`: Hugo theme (behind LiveFreeOrDichotomize.com)
-- `slid3r`: D3 add-on for fully svg slider inputs
-
-
 More info {#more-info}
 --------------------------------------------------------------------------------
-
-See full CV at nickstrayer.me/cv for more complete list of positions and publications.
-
 
 Disclaimer {#disclaimer}
 --------------------------------------------------------------------------------
 
 Made w/ [**pagedown**](https://github.com/rstudio/pagedown). 
 
-Source code: [github.com/nstrayer/cv](https://github.com/nstrayer/cv).
+Source code: [github.com/rachaelu13](https://github.com/rachaelu13)
 
 Last updated on `r Sys.Date()`.
-
 
 
 
 Main
 ================================================================================
 
-Nick Strayer {#title}
+Rachael Uhlmann {#title}
 --------------------------------------------------------------------------------
 
 ```{r}
-intro_text <- "I have made [visualizations viewed by hundreds of thousands of people](https://www.nytimes.com/interactive/2016/08/26/us/college-student-migration.html), [sped up query times for 25 terabytes of data by an average of 4,800 times](https://livefreeordichotomize.com/2019/06/04/using_awk_and_r_to_parse_25tb/), and built [packages for R](https://github.com/nstrayer/shinysense) that let you [do magic](http://nickstrayer.me/dataDayTexas/).
+intro_text <- "Experienced educator and operations manager with a PMP certification 
+and data analytics expertise. Currently pursuing a Master's in Program 
+Evaluation and Data Analysis at Arizona State University, with hands-on 
+experience analyzing student performance data, managing complex operations, 
+and driving data-informed decisions across multiple professional contexts.
 
-Currently searching for a data science position that allows me to build tools using visualization and machine learning to help people explore and understand their data. 
-"
-
+Currently searching for a data science position that allows me to build tools using visualization and machine learning to help people explore and understand their data."
 
 cat(sanitize_links(intro_text))
 ```
-
-
 
 Education {data-icon=graduation-cap data-concise=true}
 --------------------------------------------------------------------------------
@@ -137,20 +115,11 @@ position_data %>% print_section('education')
 ```
 
 
-
 Selected Positions {data-icon=suitcase}
 --------------------------------------------------------------------------------
 
 ```{r}
 position_data %>% print_section('positions')
-```
-
-Selected Writing {data-icon=newspaper}
---------------------------------------------------------------------------------
-
-
-```{r}
-position_data %>% print_section('writings')
 ```
 
 
